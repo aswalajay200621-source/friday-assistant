@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FRIDAY — Project Documentation</title>
+  <style>
+    /* ─── Reset & Base ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #0d0d10;
+      --sidebar:   #111115;
+      --card:      #16161c;
+      --border:    #23232e;
+      --accent:    #00e5ff;
+      --accent2:   #7c6fff;
+      --green:     #3ddc84;
+      --yellow:    #ffd166;
+      --red:       #ff6b6b;
+      --text:      #e0e0ec;
+      --muted:     #7a7a96;
+      --mono:      'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+      --sans:      'Segoe UI', Inter, system-ui, sans-serif;
+      --sidebar-w: 240px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.7;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ─── Sidebar ───────────────────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 100;
+      padding-bottom: 40px;
+    }
+
+    .sidebar-logo {
+      padding: 28px 20px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-logo .robot { font-size: 28px; display: block; margin-bottom: 6px; }
+    .sidebar-logo h1 {
+      font-family: var(--mono);
+      font-size: 15px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+    .sidebar-logo p { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    nav { padding: 12px 0; }
+    nav .nav-section {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      padding: 14px 20px 4px;
+    }
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 20px;
+      color: #9090b0;
+      text-decoration: none;
+      font-size: 13px;
+      border-left: 2px solid transparent;
+      transition: all 0.18s ease;
+    }
+    nav a:hover, nav a.active {
+      color: var(--accent);
+      background: rgba(0,229,255,0.06);
+      border-left-color: var(--accent);
+    }
+    nav a .ico { font-size: 14px; opacity: 0.85; }
+
+    /* ─── Main Content ──────────────────────────────── */
+    #main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 60px 56px 100px;
+      max-width: 960px;
+    }
+
+    /* ─── Section ───────────────────────────────────── */
+    section { margin-bottom: 80px; }
+    section:last-child { margin-bottom: 0; }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-family: var(--mono);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(0,229,255,0.08);
+      border: 1px solid rgba(0,229,255,0.2);
+      border-radius: 4px;
+      padding: 4px 10px;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 18px;
+      line-height: 1.25;
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #c8c8e0;
+      margin: 32px 0 10px;
+    }
+
+    p { margin-bottom: 14px; color: #b0b0cc; }
+    p:last-child { margin-bottom: 0; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ─── Hero Card ─────────────────────────────────── */
+    .hero-card {
+      background: linear-gradient(135deg, #16161c 60%, #1a1030 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 40px;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, rgba(0,229,255,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-card h2 { font-size: 32px; margin-bottom: 10px; }
+    .hero-card .tagline {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .hero-card p { font-size: 15px; color: #a8a8c4; }
+
+    .pipeline {
+      display: flex;
+      gap: 0;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .pipeline-step {
+      background: rgba(0,229,255,0.05);
+      border: 1px solid rgba(0,229,255,0.15);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pipeline-arrow {
+      color: var(--muted);
+      font-size: 18px;
+      padding: 0 6px;
+      align-self: center;
+    }
+
+    /* ─── File Tree ─────────────────────────────────── */
+    .tree-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .tree-card .tree-header {
+      background: #1c1c24;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tree-card .tree-header span {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dot-red { background: #ff5f57; }
+    .dot-yellow { background: #febc2e; }
+    .dot-green { background: #28c840; }
+
+    .tree-body {
+      padding: 20px 24px 24px;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 2;
+    }
+    .tree-folder { color: var(--yellow); }
+    .tree-file   { color: #c0c0e0; }
+    .tree-file.py   { color: #79d2f9; }
+    .tree-file.bat  { color: var(--green); }
+    .tree-file.vbs  { color: #b39ddb; }
+    .tree-file.yaml { color: #ffe082; }
+    .tree-file.json { color: #a5d6a7; }
+    .tree-file.txt  { color: var(--muted); }
+    .tree-file.md   { color: #90caf9; }
+    .tree-connector { color: #3a3a50; }
+    .tree-line { display: flex; align-items: center; gap: 6px; }
+    .tree-indent { display: inline-block; width: 20px; }
+
+    /* ─── File Cards ────────────────────────────────── */
+    .file-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 24px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .file-card:hover { border-color: rgba(0,229,255,0.3); }
+    .file-card-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .file-icon { font-size: 20px; }
+    .file-name {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .file-badge {
+      font-size: 10px;
+      font-family: var(--mono);
+      font-weight: 700;
+      border-radius: 4px;
+      padding: 2px 7px;
+      letter-spacing: 0.5px;
+    }
+    .badge-py    { background: rgba(121,210,249,0.12); color: #79d2f9; border: 1px solid rgba(121,210,249,0.25); }
+    .badge-sh    { background: rgba(61,220,132,0.12);  color: var(--green); border: 1px solid rgba(61,220,132,0.25); }
+    .badge-vbs   { background: rgba(179,157,219,0.12); color: #b39ddb; border: 1px solid rgba(179,157,219,0.25); }
+    .badge-yaml  { background: rgba(255,224,130,0.12); color: #ffe082; border: 1px solid rgba(255,224,130,0.25); }
+    .badge-json  { background: rgba(165,214,167,0.12); color: #a5d6a7; border: 1px solid rgba(165,214,167,0.25); }
+    .badge-md    { background: rgba(144,202,249,0.12); color: #90caf9; border: 1px solid rgba(144,202,249,0.25); }
+    .badge-txt   { background: rgba(122,122,150,0.12); color: var(--muted);  border: 1px solid rgba(122,122,150,0.25); }
+
+    .file-card-body { padding: 18px 22px; }
+    .file-card-body p { font-size: 14px; }
+
+    .connections {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .connections .label {
+      font-size: 11px;
+      color: var(--muted);
+      align-self: center;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .conn-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: rgba(124,111,255,0.1);
+      color: var(--accent2);
+      border: 1px solid rgba(124,111,255,0.2);
+    }
+    .conn-tag.imported-by {
+      background: rgba(0,229,255,0.07);
+      color: var(--accent);
+      border-color: rgba(0,229,255,0.2);
+    }
+
+    /* ─── Timeline ──────────────────────────────────── */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 36px;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -26px;
+      top: 4px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .timeline-dot .num {
+      font-family: var(--mono);
+      font-size: 7px;
+      color: var(--accent);
+      font-weight: 900;
+    }
+    .timeline-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ddd;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .timeline-title .step-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent);
+      background: rgba(0,229,255,0.1);
+      border: 1px solid rgba(0,229,255,0.25);
+      border-radius: 4px;
+      padding: 2px 7px;
+    }
+    .timeline-body { font-size: 14px; color: #9090b0; }
+
+    /* ─── Quickstart Card ───────────────────────────── */
+    .quickstart {
+      background: linear-gradient(135deg, rgba(0,229,255,0.04), rgba(124,111,255,0.05));
+      border: 1px solid rgba(0,229,255,0.2);
+      border-radius: 14px;
+      padding: 32px 36px;
+    }
+    .quickstart h3 { color: var(--accent); margin-top: 0; margin-bottom: 16px; font-size: 20px; }
+
+    .run-option {
+      background: rgba(0,0,0,0.35);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .run-option:last-child { margin-bottom: 0; }
+    .run-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+    .run-label {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: #e0e0ff;
+      margin-bottom: 5px;
+    }
+    .run-desc { font-size: 13px; color: var(--muted); }
+
+    code, .code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: rgba(0,229,255,0.07);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* ─── Scrollbar ─────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #444; }
+
+    /* ─── Responsive ────────────────────────────────── */
+    @media (max-width: 768px) {
+      #sidebar { width: 100%; height: auto; position: relative; }
+      #main { margin-left: 0; padding: 28px 20px 60px; }
+      body { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SIDEBAR -->
+<!-- ══════════════════════════════════════════════════════ -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <span class="robot">🤖</span>
+    <h1>FRIDAY</h1>
+    <p>Personal Assistant Docs</p>
+  </div>
+  <nav>
+    <div class="nav-section">Navigation</div>
+    <a href="#overview"  class="active"><span class="ico">🏠</span> Overview</a>
+    <a href="#filetree"><span class="ico">📁</span> File Tree</a>
+    <a href="#files"><span class="ico">🗂</span> File Explanations</a>
+    <a href="#history"><span class="ico">🕐</span> Build History</a>
+    <a href="#howtorun"><span class="ico">▶️</span> How to Run</a>
+
+    <div class="nav-section">Files</div>
+    <a href="#file-friday"><span class="ico">⚙️</span> friday.py</a>
+    <a href="#file-gmail"><span class="ico">📧</span> gmail_fetch.py</a>
+    <a href="#file-classroom"><span class="ico">🏫</span> classroom_fetch.py</a>
+    <a href="#file-summarize"><span class="ico">🧠</span> summarize.py</a>
+    <a href="#file-tts"><span class="ico">🔊</span> tts.py</a>
+    <a href="#file-overlay"><span class="ico">🪟</span> overlay_ui.py</a>
+    <a href="#file-listener"><span class="ico">🎤</span> listener.py</a>
+    <a href="#file-config"><span class="ico">⚙️</span> config.yaml</a>
+    <a href="#file-other"><span class="ico">📄</span> Other Files</a>
+  </nav>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- MAIN CONTENT -->
+<!-- ══════════════════════════════════════════════════════ -->
+<main id="main">
+
+  <!-- ─── OVERVIEW ────────────────────────────────────── -->
+  <section id="overview">
+    <div class="section-badge">📖 Documentation</div>
+
+    <div class="hero-card">
+      <div class="tagline">// personal_assistant.py — v1.0</div>
+      <h2>Meet FRIDAY 🤖</h2>
+      <p>
+        Friday is a Python-based personal assistant that wakes up every morning and gives you a
+        spoken and visual daily briefing — checking your Gmail inbox, fetching Google Classroom
+        updates (assignments, announcements, due dates), generating a warm conversational summary
+        using Anthropic's Claude AI, and delivering it both as a text-to-speech voice and a
+        glassmorphic desktop overlay popup.
+      </p>
+      <p>
+        It runs silently in the background when launched via <code>run_friday_hidden.vbs</code> — no
+        terminal window, no fuss. A glassmorphic overlay card appears in the top-right corner of your
+        screen, showing each briefing bullet in real time as Zira's voice reads it aloud.
+      </p>
+
+      <div class="pipeline">
+        <div class="pipeline-step">🔐 Google Auth</div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">📧 Gmail Fetch</div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">🏫 Classroom Fetch</div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">🧠 Claude Summarize</div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">🔊 TTS Voice</div>
+        <div class="pipeline-arrow">+</div>
+        <div class="pipeline-step">🪟 Overlay UI</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FILE TREE ────────────────────────────────────── -->
+  <section id="filetree">
+    <div class="section-badge">📁 Structure</div>
+    <h2>Project File Tree</h2>
+    <p>All files live inside a single folder called <code>friday_assistant/</code>. Here's how it looks in a code editor's explorer view:</p>
+
+    <div class="tree-card">
+      <div class="tree-header">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-green"></span>
+        <span style="margin-left:8px">📁 friday_assistant/</span>
+      </div>
+      <div class="tree-body">
+
+        <div class="tree-line"><span class="tree-connector">├──</span> <span class="tree-file py">friday.py</span> <span style="color:#3a3a60;font-size:11px;margin-left:8px">— main orchestrator</span></div>
+        <div class="tree-line"><span class="tree-connector">├──</span> <span class="tree-file py">gmail_fetch.py</span> <span style="color:#3a3a60;font-size:11px;margin-left:8px">— Gmail API module</span></div>
+        <div class="tree-line"><span class="tree-connector">├──</span> <span class="tree-file py">classroom_fetch.py</span> <span style="color:#3a3a60;font-size:11px;margin-left:8px">— Google Classroom API module</span></div>
+        <div class="tree-line"><span class="tree-connector">├──</span> <span class="tree-file py">summarize.py</span> <span style="color:#3a3a60;font-size:11px;margin-left:8px">— Claude AI briefing generator</span></div>
+        <div class="tree-line"><span class="tree-connector">├──</span> <span class="tree-file py">tts.py</span> <span style="color:#3a3a60;font-size:11px;margin-left:8px">— text-to-speech + overlay launcher</span></div>
+        <div class="tree-line"><span class="tree-connector">├──</span> <span class="tree-file py">overlay_ui.py</span> <span style="color:#3a3a60;font-size:11px;margin-left:8px">— glassmorphic desktop popup</span></div>
+        <div class="tree-line"><span class="tree-connector">├──</span> <span class="tree-file py">listener.py</span> <span style="color:#3a3a60;font-size:11px;margin-left:8px">— Picovoice wake-word listener</span></div>
+        <div class="tree-line"><span style="margin-left:4px">│</span></div>
+        <div class="tree-line"><span class="tree-connector">├──</span> <span class="tree-file yaml">config.yaml</span> <span style="color:#3a3a60;font-size:11px;margin-left:8px">— your personal config (API keys, settings)</span></div>
+        <div class="tree-line"><span class="tree-connector">├──</span> <span class="tree-file yaml">config_template.yaml</span> <span style="color:#3a3a60;font-size:11px;margin-left:8px">— blank template (safe to share)</span></div>
+        <div class="tree-line"><span style="margin-left:4px">│</span></div>
+        <div class="tree-line"><span class="tree-connector">├──</span> <span class="tree-file json">credentials.json</span> <span style="color:#3a3a60;font-size:11px;margin-left:8px">— Google OAuth client secret ⚠️ private</span></div>
+        <div class="tree-line"><span class="tree-connector">├──</span> <span class="tree-file json">token.json</span> <span style="color:#3a3a60;font-size:11px;margin-left:8px">— cached Google auth token ⚠️ private</span></div>
+        <div class="tree-line"><span class="tree-connector">├──</span> <span class="tree-file json">seen_items.json</span> <span style="color:#3a3a60;font-size:11px;margin-left:8px">— tracks already-seen assignments</span></div>
+        <div class="tree-line"><span style="margin-left:4px">│</span></div>
+        <div class="tree-line"><span class="tree-connector">├──</span> <span class="tree-file txt">requirements.txt</span> <span style="color:#3a3a60;font-size:11px;margin-left:8px">— pip dependencies</span></div>
+        <div class="tree-line"><span class="tree-connector">├──</span> <span class="tree-file md">README.md</span> <span style="color:#3a3a60;font-size:11px;margin-left:8px">— setup guide</span></div>
+        <div class="tree-line"><span style="margin-left:4px">│</span></div>
+        <div class="tree-line"><span class="tree-connector">├──</span> <span class="tree-file bat">start_friday.bat</span> <span style="color:#3a3a60;font-size:11px;margin-left:8px">— launch script (shows terminal)</span></div>
+        <div class="tree-line"><span class="tree-connector">└──</span> <span class="tree-file vbs">run_friday_hidden.vbs</span> <span style="color:#3a3a60;font-size:11px;margin-left:8px">— silent launcher (no terminal)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FILE EXPLANATIONS ────────────────────────────── -->
+  <section id="files">
+    <div class="section-badge">🗂 File Reference</div>
+    <h2>File-by-File Explanations</h2>
+
+    <!-- friday.py -->
+    <div class="file-card" id="file-friday">
+      <div class="file-card-header">
+        <span class="file-icon">⚙️</span>
+        <span class="file-name">friday.py</span>
+        <span class="file-badge badge-py">Python</span>
+      </div>
+      <div class="file-card-body">
+        <p>
+          This is the <strong>main brain</strong> of the entire project — the file you actually run. Think of it like
+          a conductor in an orchestra: it doesn't play any instrument itself, but it tells every
+          other module exactly when and how to perform. When you run <code>python friday.py --test</code>,
+          this file loads <code>config.yaml</code>, calls the Google authentication routine, asks
+          <code>gmail_fetch.py</code> to get your emails, asks <code>classroom_fetch.py</code> to get
+          your assignments, passes all that data to <code>summarize.py</code> to generate a natural
+          spoken brief, and finally hands the result to <code>tts.py</code> to speak it and display
+          the overlay card. It also handles command-line arguments — <code>--test</code> skips the
+          wake-word listener, <code>--no-tts</code> silences the voice, and <code>--reset-seen</code>
+          clears the assignment history.
+        </p>
+        <div class="connections">
+          <span class="label">IMPORTS →</span>
+          <span class="conn-tag">gmail_fetch.py</span>
+          <span class="conn-tag">classroom_fetch.py</span>
+          <span class="conn-tag">summarize.py</span>
+          <span class="conn-tag">tts.py</span>
+          <span class="conn-tag">listener.py</span>
+          <span class="conn-tag">config.yaml</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- gmail_fetch.py -->
+    <div class="file-card" id="file-gmail">
+      <div class="file-card-header">
+        <span class="file-icon">📧</span>
+        <span class="file-name">gmail_fetch.py</span>
+        <span class="file-badge badge-py">Python</span>
+      </div>
+      <div class="file-card-body">
+        <p>
+          This module does two key things. First, it handles <strong>Google OAuth2 authentication</strong> — the
+          login handshake between the app and Google's servers. It checks if a valid <code>token.json</code>
+          file already exists (meaning you've logged in before), refreshes it if it's expired, or
+          opens a browser window for you to grant permission on your first run. Importantly, it
+          requests combined API scopes for <em>both</em> Gmail and Classroom in one login flow so
+          you only need to log in once.
+        </p>
+        <p>
+          Second, it queries the <strong>Gmail API</strong> for unread emails from the past 24 hours using the
+          search query <code>is:unread newer_than:1d</code>, retrieves the sender, subject, and
+          snippet for each, and tags emails whose domain matches your configured college domain
+          (set in <code>config.yaml</code>) as <code>is_college_email: True</code>.
+        </p>
+        <div class="connections">
+          <span class="label">IMPORTS →</span>
+          <span class="conn-tag">google-auth, googleapiclient</span>
+          <span class="conn-tag">credentials.json</span>
+          <span class="conn-tag">token.json</span>
+          <span class="label" style="margin-left:8px">IMPORTED BY →</span>
+          <span class="conn-tag imported-by">friday.py</span>
+          <span class="conn-tag imported-by">classroom_fetch.py</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- classroom_fetch.py -->
+    <div class="file-card" id="file-classroom">
+      <div class="file-card-header">
+        <span class="file-icon">🏫</span>
+        <span class="file-name">classroom_fetch.py</span>
+        <span class="file-badge badge-py">Python</span>
+      </div>
+      <div class="file-card-body">
+        <p>
+          This module connects to the <strong>Google Classroom API</strong> and retrieves all active courses
+          you're enrolled in, along with their assignments (coursework), announcements, and
+          course materials. It then compares each retrieved item against a list of previously-seen
+          IDs stored in <code>seen_items.json</code>. If an assignment wasn't in that list, it marks
+          it as <code>is_new: True</code> — so the briefing only highlights truly new updates,
+          not things you've already heard about.
+        </p>
+        <p>
+          It also calculates <strong>urgency</strong>: any assignment with a due date within the next
+          3 days (configurable via <code>due_soon_days</code> in <code>config.yaml</code>) gets flagged
+          as <code>due_soon: True</code>, and if it's due today it's labelled "TODAY!". After running,
+          it saves the current set of seen IDs back to <code>seen_items.json</code> so the next
+          run knows what's already been reported.
+        </p>
+        <div class="connections">
+          <span class="label">READS/WRITES →</span>
+          <span class="conn-tag">seen_items.json</span>
+          <span class="conn-tag">Google Classroom API</span>
+          <span class="label" style="margin-left:8px">IMPORTED BY →</span>
+          <span class="conn-tag imported-by">friday.py</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- summarize.py -->
+    <div class="file-card" id="file-summarize">
+      <div class="file-card-header">
+        <span class="file-icon">🧠</span>
+        <span class="file-name">summarize.py</span>
+        <span class="file-badge badge-py">Python</span>
+      </div>
+      <div class="file-card-body">
+        <p>
+          This is where raw API data becomes something you'd actually enjoy listening to. The
+          <code>build_prompt_context()</code> function formats your Gmail and Classroom data into a
+          structured text block, then the <code>generate_summary()</code> function sends it to
+          <strong>Anthropic's Claude claude-3-5-sonnet model</strong> with a carefully crafted system prompt that
+          tells Claude to act as "Friday, an intelligent personal assistant for a student" and
+          produce a warm, natural, spoken-style briefing — no markdown tables, no robotic lists,
+          just conversational sentences.
+        </p>
+        <p>
+          If the Anthropic API key is missing or invalid, it falls back to a built-in
+          <code>generate_offline_brief()</code> function that creates a structured but less
+          conversational summary directly from the raw data, so the app always works even without
+          internet access to Claude.
+        </p>
+        <div class="connections">
+          <span class="label">IMPORTS →</span>
+          <span class="conn-tag">anthropic (Claude API)</span>
+          <span class="label" style="margin-left:8px">IMPORTED BY →</span>
+          <span class="conn-tag imported-by">friday.py</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- tts.py -->
+    <div class="file-card" id="file-tts">
+      <div class="file-card-header">
+        <span class="file-icon">🔊</span>
+        <span class="file-name">tts.py</span>
+        <span class="file-badge badge-py">Python</span>
+      </div>
+      <div class="file-card-body">
+        <p>
+          This module turns the briefing text into voice and coordinates the desktop overlay popup.
+          The <code>speak_text()</code> function initialises the <strong>pyttsx3 offline text-to-speech engine</strong>
+          at 180 words per minute, automatically selects a female voice by scanning available
+          system voices for names containing "Zira", "Hazel", or "female" (Microsoft Zira is
+          the default Windows female voice), and speaks the given text. If no female voice is found,
+          it prints a clear message telling you where to install one.
+        </p>
+        <p>
+          The more important function is <code>speak_and_print()</code>. This parses the full
+          briefing into individual bullet sentences, launches <code>overlay_ui.py</code> as a
+          subprocess with a stdin pipe, then loops through the bullets — sending each one to the
+          overlay UI to display, then immediately calling <code>speak_text()</code> to read it
+          aloud. This is what gives you the <strong>real-time synced experience</strong> where each
+          bullet appears on screen exactly as Zira starts speaking it. When the last bullet is
+          done, it sends a <code>"close"</code> signal to trigger the overlay's fade-out animation.
+        </p>
+        <div class="connections">
+          <span class="label">IMPORTS →</span>
+          <span class="conn-tag">pyttsx3</span>
+          <span class="conn-tag">overlay_ui.py</span>
+          <span class="label" style="margin-left:8px">IMPORTED BY →</span>
+          <span class="conn-tag imported-by">friday.py</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- overlay_ui.py -->
+    <div class="file-card" id="file-overlay">
+      <div class="file-card-header">
+        <span class="file-icon">🪟</span>
+        <span class="file-name">overlay_ui.py</span>
+        <span class="file-badge badge-py">Python</span>
+      </div>
+      <div class="file-card-body">
+        <p>
+          This file creates the <strong>glassmorphic floating popup window</strong> you see during the briefing.
+          It uses Python's built-in <code>tkinter</code> library (no pip install needed) to draw a
+          borderless, always-on-top window in the top-right corner of your screen. A Windows DWM
+          (Desktop Window Manager) blur effect is applied via <code>ctypes</code> to give the card
+          its frosted-glass look. The card has rounded corners drawn with a custom polygon function
+          on a Canvas widget, uses a chroma-key transparent background so the corners appear
+          genuinely see-through, and displays bullet items in <strong>Segoe UI 10pt</strong> with
+          smart emoji icons (📧 for emails, ⚠️ for deadlines, 📝 for assignments, etc.).
+        </p>
+        <p>
+          When launched by <code>tts.py</code> (not directly), it runs in <em>pipe mode</em>:
+          it shows a "Preparing your briefing…" placeholder immediately so the window is visible,
+          then a background thread reads <code>stdin</code> for <code>add|icon|text</code> commands
+          to render each bullet in real-time, and a <code>close</code> command to trigger a smooth
+          fade-out animation over ~0.5 seconds.
+        </p>
+        <div class="connections">
+          <span class="label">IMPORTS →</span>
+          <span class="conn-tag">tkinter (built-in)</span>
+          <span class="conn-tag">ctypes (built-in)</span>
+          <span class="conn-tag">threading (built-in)</span>
+          <span class="label" style="margin-left:8px">LAUNCHED BY →</span>
+          <span class="conn-tag imported-by">tts.py (subprocess)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- listener.py -->
+    <div class="file-card" id="file-listener">
+      <div class="file-card-header">
+        <span class="file-icon">🎤</span>
+        <span class="file-name">listener.py</span>
+        <span class="file-badge badge-py">Python</span>
+      </div>
+      <div class="file-card-body">
+        <p>
+          This module wraps <strong>Picovoice Porcupine</strong> — a lightweight, on-device wake-word
+          detection engine. When configured with a valid Picovoice Access Key and a custom
+          <code>.ppn</code> keyword file (a binary model file for "Hey Friday" downloaded from
+          the Picovoice Console), this module opens your default microphone and listens
+          continuously for the wake phrase. The moment it hears it, it calls the
+          <code>on_detected</code> callback function — which triggers the full Friday briefing
+          pipeline in <code>friday.py</code>.
+        </p>
+        <p>
+          Currently, the Picovoice setup is <strong>skipped</strong> because an Access Key hasn't
+          been configured in <code>config.yaml</code>. Friday detects this automatically and falls
+          back to direct-launch mode — so the briefing runs immediately on startup rather than
+          waiting for a spoken trigger. The code is all there and ready; you just need to fill in
+          the key when you decide to enable voice-trigger mode.
+        </p>
+        <div class="connections">
+          <span class="label">IMPORTS →</span>
+          <span class="conn-tag">pvporcupine</span>
+          <span class="conn-tag">pvrecorder</span>
+          <span class="label" style="margin-left:8px">IMPORTED BY →</span>
+          <span class="conn-tag imported-by">friday.py</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- config.yaml -->
+    <div class="file-card" id="file-config">
+      <div class="file-card-header">
+        <span class="file-icon">⚙️</span>
+        <span class="file-name">config.yaml</span>
+        <span class="file-badge badge-yaml">YAML</span>
+      </div>
+      <div class="file-card-body">
+        <p>
+          This is your <strong>personal settings file</strong> — the only file you need to edit to make Friday
+          work with your own accounts. It stores: your college email domain filter (so Gmail knows
+          which emails to highlight), the filenames for your Google OAuth credentials and cached
+          token, your Anthropic Claude API key and model name, your Picovoice Access Key and keyword
+          file path for wake-word mode, TTS settings (rate: 180 wpm, volume: 1.0), and the
+          Classroom tracker filename and how many days ahead to check for urgent deadlines.
+        </p>
+        <p>
+          <strong>Never share or commit this file publicly</strong> — it contains your personal API keys.
+          The companion <code>config_template.yaml</code> is a clean version with placeholder values
+          that is safe to share.
+        </p>
+        <div class="connections">
+          <span class="label">READ BY →</span>
+          <span class="conn-tag imported-by">friday.py (load_config)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Other files -->
+    <div class="file-card" id="file-other">
+      <div class="file-card-header">
+        <span class="file-icon">📄</span>
+        <span class="file-name">Other Files</span>
+        <span class="file-badge badge-txt">Various</span>
+      </div>
+      <div class="file-card-body">
+        <h3 style="margin-top:0; color: #a5d6a7; font-size:14px; font-family: var(--mono)">credentials.json &amp; token.json</h3>
+        <p>
+          <code>credentials.json</code> is the OAuth Client ID file downloaded from Google Cloud
+          Console — it tells Google which application is requesting access. <code>token.json</code>
+          is created automatically the first time you log in and stores your access and refresh
+          tokens so you don't have to log in every time. <strong>Both files are private — never share them.</strong>
+        </p>
+
+        <h3 style="color: #a5d6a7; font-size:14px; font-family: var(--mono)">seen_items.json</h3>
+        <p>
+          A JSON file maintained by <code>classroom_fetch.py</code>. It stores a list of assignment,
+          announcement, and material IDs that Friday has already reported. On each run, only items
+          <em>not</em> in this file are marked as "new". Run <code>python friday.py --reset-seen</code>
+          to clear it and treat everything as new again.
+        </p>
+
+        <h3 style="color: #ffe082; font-size:14px; font-family: var(--mono)">requirements.txt</h3>
+        <p>
+          Lists all pip dependencies: <code>google-api-python-client</code>,
+          <code>google-auth-oauthlib</code>, <code>anthropic</code>, <code>pyttsx3</code>,
+          <code>pvporcupine</code>, <code>pvrecorder</code>, and <code>pyyaml</code>.
+          Install all at once with <code>pip install -r requirements.txt</code>.
+        </p>
+
+        <h3 style="color: var(--green); font-size:14px; font-family: var(--mono)">start_friday.bat</h3>
+        <p>
+          A Windows batch script that activates the virtual environment and runs
+          <code>friday.py</code> with <code>OAUTHLIB_RELAX_TOKEN_SCOPE=1</code> set (required to
+          prevent an OAuth scope-order mismatch error). Use this when you want to see the terminal
+          output for debugging purposes — a command prompt window will open and remain visible.
+        </p>
+
+        <h3 style="color: #b39ddb; font-size:14px; font-family: var(--mono)">run_friday_hidden.vbs</h3>
+        <p>
+          A VBScript wrapper that calls <code>WScript.Shell.Run</code> with window style
+          <code>0</code> (hidden) to launch <code>start_friday.bat</code> completely silently —
+          no console window appears at all. This is the recommended way to run Friday normally.
+          Double-clicking this file is all you need to do. The script automatically finds
+          <code>start_friday.bat</code> on your Desktop (including OneDrive-synced desktops).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── BUILD HISTORY ────────────────────────────────── -->
+  <section id="history">
+    <div class="section-badge">🕐 Timeline</div>
+    <h2>Step-by-Step Build History</h2>
+    <p>Here's exactly how this project was built, in the order it actually happened:</p>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><span class="num">1</span></div>
+        <div class="timeline-title"><span class="step-num">STEP 01</span> Google Cloud Project Setup</div>
+        <div class="timeline-body">
+          A new Google Cloud project named "Friday-Assistant" was created in the Google Cloud Console.
+          The Gmail API and Google Classroom API were enabled, an OAuth consent screen was configured
+          as an "External" app with the user's Gmail address added as a test user. OAuth credentials
+          of type "Desktop app" were created and the downloaded JSON was renamed to
+          <code>credentials.json</code> and placed in the project folder.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><span class="num">2</span></div>
+        <div class="timeline-title"><span class="step-num">STEP 02</span> Writing Gmail Fetch Module</div>
+        <div class="timeline-body">
+          <code>gmail_fetch.py</code> was written to handle Google OAuth authentication and
+          query unread emails from the past 24 hours. The <code>get_google_credentials()</code>
+          function was designed to be reusable — shared between Gmail and Classroom — so only one
+          login flow is needed. Email sender domains are parsed and compared to a configurable
+          college domain to tag priority emails.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><span class="num">3</span></div>
+        <div class="timeline-title"><span class="step-num">STEP 03</span> Writing Google Classroom Module</div>
+        <div class="timeline-body">
+          <code>classroom_fetch.py</code> was built to pull active courses, assignments, announcements,
+          and materials from the Classroom API. A <code>seen_items.json</code> tracking file was
+          introduced so the briefing only highlights items that are genuinely new since the last run.
+          Assignments due within 3 days are flagged with urgency labels like "TODAY!" or "TOMORROW!".
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><span class="num">4</span></div>
+        <div class="timeline-title"><span class="step-num">STEP 04</span> Fixing the OAuth Scope-Order Bug</div>
+        <div class="timeline-body">
+          After initial testing, an error from the <code>oauthlib</code> library appeared complaining
+          about mismatched OAuth scope order between the cached <code>token.json</code> and the
+          requested scopes. The fix was to set the environment variable
+          <code>OAUTHLIB_RELAX_TOKEN_SCOPE=1</code> in <code>start_friday.bat</code>, which tells
+          the library to be lenient about scope ordering. This is a known quirk when combining
+          multiple Google API scopes in one OAuth flow.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><span class="num">5</span></div>
+        <div class="timeline-title"><span class="step-num">STEP 05</span> Adding Claude AI Summarizer</div>
+        <div class="timeline-body">
+          <code>summarize.py</code> was created to transform the raw structured API data into a
+          natural spoken briefing using Anthropic's Claude claude-3-5-sonnet model. A carefully crafted
+          system prompt instructs Claude to act as Friday — warm, conversational, and spoken-friendly.
+          An offline fallback generator was also included so the app works even without a Claude
+          API key configured.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><span class="num">6</span></div>
+        <div class="timeline-title"><span class="step-num">STEP 06</span> Adding Text-to-Speech Output</div>
+        <div class="timeline-body">
+          <code>tts.py</code> was written using <code>pyttsx3</code> for offline text-to-speech.
+          The engine was configured to automatically select a female voice (preferring Microsoft
+          Zira) by scanning available system voices, set the speaking rate to 180 wpm, and
+          volume at 1.0. The <code>speak_and_print()</code> function handles both console output
+          and speech, structured as the final output stage in <code>friday.py</code>'s pipeline.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><span class="num">7</span></div>
+        <div class="timeline-title"><span class="step-num">STEP 07</span> Creating the .bat Launcher + Hidden .vbs Wrapper</div>
+        <div class="timeline-body">
+          <code>start_friday.bat</code> was created to activate the virtual environment and launch
+          the assistant in one double-click. To also support running without a visible console
+          window, <code>run_friday_hidden.vbs</code> was written as a VBScript wrapper that calls
+          <code>WScript.Shell.Run</code> with window style <code>0</code> (hidden). A proper
+          Windows shortcut pointing to <code>wscript.exe</code> was created on the Desktop to
+          enable pinning to the taskbar (direct <code>.bat</code> and <code>.vbs</code> files
+          cannot be pinned directly).
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><span class="num">8</span></div>
+        <div class="timeline-title"><span class="step-num">STEP 08</span> Building the Glassmorphic Overlay UI</div>
+        <div class="timeline-body">
+          <code>overlay_ui.py</code> was built using <code>tkinter</code> (no extra dependencies)
+          to display a borderless, always-on-top dark glass card in the top-right corner of the
+          screen. The native Windows DWM aero blur effect was applied using the undocumented
+          <code>SetWindowCompositionAttribute</code> API via <code>ctypes</code>. The
+          <code>tts.py</code> pipeline was refactored so that each briefing bullet is sent to
+          the overlay via a subprocess stdin pipe and spoken aloud simultaneously — giving a
+          real-time synced voice + visual experience.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><span class="num">9</span></div>
+        <div class="timeline-title"><span class="step-num">STEP 09</span> Picovoice Wake-Word — Evaluated &amp; Deferred</div>
+        <div class="timeline-body">
+          <code>listener.py</code> was written to integrate Picovoice Porcupine for voice-activated
+          "Hey Friday" wake-word detection. The libraries (<code>pvporcupine</code>,
+          <code>pvrecorder</code>) are listed in <code>requirements.txt</code> and the code is fully
+          ready. However, since setting up a Picovoice Console account and generating a custom
+          <code>.ppn</code> keyword model requires an extra step, it was left unconfigured for now.
+          Friday automatically detects the missing key and falls back to direct-launch mode without
+          any errors.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── HOW TO RUN ─────────────────────────────────── -->
+  <section id="howtorun">
+    <div class="section-badge">▶️ Quick Start</div>
+    <h2>How to Run It Today</h2>
+
+    <div class="quickstart">
+      <h3>🚀 Launch Friday Right Now</h3>
+
+      <div class="run-option">
+        <span class="run-icon">🫥</span>
+        <div>
+          <div class="run-label">run_friday_hidden.vbs — Recommended (Silent Mode)</div>
+          <div class="run-desc">
+            Double-click <code>run_friday_hidden.vbs</code> on your Desktop. No terminal window appears.
+            Friday silently fetches your data, generates the briefing, and you'll hear Zira's voice
+            while the glassmorphic card appears in your top-right corner. The card fades out when
+            the briefing is complete. This is the intended daily-use experience.
+          </div>
+        </div>
+      </div>
+
+      <div class="run-option">
+        <span class="run-icon">🖥️</span>
+        <div>
+          <div class="run-label">start_friday.bat — Debug Mode (Terminal Visible)</div>
+          <div class="run-desc">
+            Double-click <code>start_friday.bat</code> to run with the terminal window open.
+            You'll see all step-by-step log output — authentication status, email count,
+            assignment counts, the generated briefing text — useful for troubleshooting when
+            something isn't working as expected.
+          </div>
+        </div>
+      </div>
+
+      <div class="run-option">
+        <span class="run-icon">⌨️</span>
+        <div>
+          <div class="run-label">python friday.py --test — Developer Mode</div>
+          <div class="run-desc">
+            Run directly from a terminal in the project folder with the virtual environment active.
+            Add <code>--no-tts</code> to skip speech and only see console output.
+            Add <code>--reset-seen</code> to reset the Classroom assignment tracker and treat all
+            assignments as new. Use <code>--config path/to/config.yaml</code> to specify a
+            custom config file location.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Highlight active sidebar link based on scroll position
+  const sections = document.querySelectorAll('section[id], div[id^="file-"]');
+  const navLinks = document.querySelectorAll('#sidebar nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const target = document.querySelector(`#sidebar a[href="#${entry.target.id}"]`);
+        if (target) target.classList.add('active');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '-60px 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

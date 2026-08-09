@@ -1,0 +1,40 @@
+# Sensitive credentials - NEVER commit these
+credentials.json
+token.json
+
+# Runtime state files
+seen_items.json
+etlab_seen_items.json
+calendar_synced.json
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Virtual environment
+.venv/
+venv/
+env/
+ENV/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Build
+dist/
+build/
+*.egg-info/
